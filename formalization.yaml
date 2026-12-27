@@ -1,0 +1,161 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Flag-Algebra Lower Bound for the Ramsey Multiplicity Constant of K_5 (C_89b >= 15241619 / 10000000000)"
+  description: >-
+    Lean 4.36.0 formalization using only Init that verifies an 8-vertex
+    flag-algebra sum-of-squares certificate (86 active integer Gram-factorized
+    PSD blocks embedded into 87 slots with S = 10^9 and total rank 1,906,
+    inductive extension-tree coverage by 6,178 canonical representatives) to
+    prove a finite-n O(1/n) lower bound and the eventual rational asymptotic
+    bound C_89b >= 15241619 / 10000000000 = 0.0015241619, strictly improving
+    on [Du2026-89b] (152415 / 100000000 = 0.00152415).
+  authors:
+    - "Felix Kamieth"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "Felix Kamieth"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C35"
+    - "05D10"
+    - "90C22"
+
+sources:
+  - title: "Original 8-vertex low-rank integer flag-algebra certificate for C_89b >= 15241619 / 10000000000"
+    authors:
+      - "Felix Kamieth"
+    type: "original-proof"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Original S = 10^9, 86-block (total rank 1,906) exact integer Gram
+      certificate (`certificate/cert_lb8_int.bin`) yielding the exact rational
+      8-vertex flag-algebra lower bound
+      12290841790180744297 / 8064000000000000000000 = 0.0015241619283458264...,
+      mechanically verified in Init-only Lean 4.36.0 at
+      15241619 / 10000000000 = 0.0015241619.
+  - title: "Flag-Algebra Lower Bound for the Ramsey Multiplicity Constant of K_5 (C_89b >= 152415 / 100000000)"
+    authors:
+      - "G. Du"
+    id: "PALOMAR-2026-12-19-000094"
+    type: "other"
+    location: "https://github.com/math-optimization-problems/c89b-ramsey-multiplicity-k5/tree/1f54b8781e09a65828e94755485865a29468f08e"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Standing Palomar-verified Lean 4.36.0 Init-only formalization ([Du2026-89b],
+      PALOMAR-2026-12-19-000094 v1, commit 1f54b8781e09a65828e94755485865a29468f08e,
+      CC-BY-NC-SA-4.0). Its combinatorial core, canonical extension-tree coverage
+      proof, Kronecker-packed PSD bridge, and bit-packed representative evaluator
+      are reused and adapted here under CC-BY-NC-SA-4.0.
+  - title: "Flag algebras"
+    authors:
+      - "Alexander A. Razborov"
+    id: "doi:10.2178/jsl/1203350785"
+    type: "paper"
+    location: "Journal of Symbolic Logic 72 (2007), no. 4, 1239-1282"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Introduces the flag-algebra sum-of-squares framework used as mathematical background for this certificate."
+  - title: "New Ramsey multiplicity bounds and search heuristics"
+    authors:
+      - "Olaf Parczyk"
+      - "Sebastian Pokutta"
+      - "Christoph Spiegel"
+      - "Tibor Szabó"
+    id: "doi:10.1007/s10208-024-09675-6"
+    type: "paper"
+    location: "Foundations of Computational Mathematics 25 (2025), 1777-1814 (published online 2024)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Catalog label PPSS2024; Theorem 1.2 establishes 0.001524 < c_5 < 0.001708 (arXiv:2206.04036), with companion data at doi:10.5281/zenodo.6364588."
+  - title: "New Ramsey Multiplicity Bounds"
+    authors:
+      - "Olaf Parczyk"
+      - "Sebastian Pokutta"
+      - "Christoph Spiegel"
+      - "Tibor Szabó"
+    id: "doi:10.5281/zenodo.6364588"
+    type: "other"
+    location: "https://doi.org/10.5281/zenodo.6364588"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Companion Zenodo archive for PPSS (v4 record doi:10.5281/zenodo.6602512)."
+  - title: "Optimization Problems: Constant 89b (Ramsey multiplicity constant of K_5)"
+    contributors:
+      - name: "Terence Tao"
+        role: "maintainer"
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/89b.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/89b.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Problem definition and public ledger of lower and upper bounds for constant 89b (C_89b)."
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-19-000094"
+    relationship: "adapts"
+    note: >-
+      Adapts G. Du's Palomar-registered Init-only Lean 4.36.0 formalization
+      ("Flag-Algebra Lower Bound for the Ramsey Multiplicity Constant of K_5",
+      PALOMAR-2026-12-19-000094 v1,
+      https://github.com/math-optimization-problems/c89b-ramsey-multiplicity-k5/tree/1f54b8781e09a65828e94755485865a29468f08e,
+      CC-BY-NC-SA-4.0) by widening raw Q packing to 72 bits (QSHIFT = 2^70) and
+      replacing the certificate matrices with an independent S = 10^9, 86-block
+      low-rank integer Gram certificate proving C_89b >= 15241619 / 10000000000.
+
+status:
+  scope: >-
+    Proves C89bRamseyK5.ramsey_k5_lower_bound in Solution.lean using Lean 4.36.0
+    Init only (zero sorry in Solution.lean and its imports; Challenge.lean
+    retains one Comparator placeholder sorry).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "C89bRamseyK5.ramsey_k5_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+review:
+  status: "unreviewed"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        AI assistance was used to adapt G. Du's Init-only Lean 4.36.0
+        verification harness to 72-bit raw Q packing and generate the
+        Kronecker-packed PSD and Schreier-Sims symmetrization modules from the
+        exact integer certificate `certificate/cert_lb8_int.bin`.
+
+fidelity:
+  divergences: >-
+    The asymptotic lower bound is expressed using eventual rational inequalities
+    for all symmetric two-colourings of K_n (without formalizing real numbers or
+    existence of the real-valued limit C_89b in Init-only Lean).
+
+alignment:
+  namespace: "C89bRamseyK5"
+  statements:
+    - source: "Ramsey multiplicity lower bound for K_5 (C_89b >= 15241619 / 10000000000)"
+      lean: "C89bRamseyK5.ramsey_k5_lower_bound"
+      module: "Solution"
+      status: "proved"
