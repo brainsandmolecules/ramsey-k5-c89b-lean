@@ -1,3 +1,5 @@
+module
+
 import Solution
 
 /-- info: 'C89bRamseyK5.ramsey_k5_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
