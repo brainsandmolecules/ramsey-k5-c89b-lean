@@ -26,33 +26,29 @@ classification:
     - "90C22"
 
 sources:
-  - title: "Original 8-vertex low-rank integer flag-algebra certificate for C_89b >= 15241619 / 10000000000"
-    authors:
-      - "Felix Kamieth"
-    type: "original-proof"
-    relationship: "other"
-    author_endorsement: "participated"
-    note: >-
-      Original S = 10^9, 86-block (total rank 1,906) exact integer Gram
-      certificate (`certificate/cert_lb8_int.bin`) yielding the exact rational
-      8-vertex flag-algebra lower bound
-      12290841790180744297 / 8064000000000000000000 = 0.0015241619283458264...,
-      mechanically verified in Init-only Lean 4.36.0 at
-      15241619 / 10000000000 = 0.0015241619.
   - title: "Flag-Algebra Lower Bound for the Ramsey Multiplicity Constant of K_5 (C_89b >= 152415 / 100000000)"
     authors:
       - "G. Du"
     id: "PALOMAR-2026-12-19-000094"
-    type: "other"
+    type: "formalization"
     location: "https://github.com/math-optimization-problems/c89b-ramsey-multiplicity-k5/tree/1f54b8781e09a65828e94755485865a29468f08e"
-    relationship: "background"
+    relationship: "adapts"
+    license: "CC-BY-NC-SA-4.0"
     author_endorsement: "not-contacted"
     note: >-
-      Standing Palomar-verified Lean 4.36.0 Init-only formalization ([Du2026-89b],
-      PALOMAR-2026-12-19-000094 v1, commit 1f54b8781e09a65828e94755485865a29468f08e,
-      CC-BY-NC-SA-4.0). Its combinatorial core, canonical extension-tree coverage
+      Substantive adaptation of G. Du's Palomar-verified Init-only Lean 4.36.0
+      formalization ([Du2026-89b], PALOMAR-2026-12-19-000094 v1, commit
+      1f54b8781e09a65828e94755485865a29468f08e, CC-BY-NC-SA-4.0). Preserves and
+      adapts its combinatorial core, inductive canonical extension-tree coverage
       proof, Kronecker-packed PSD bridge, and bit-packed representative evaluator
-      are reused and adapted here under CC-BY-NC-SA-4.0.
+      (widening raw Q packing from 64 to 72 bits with QSHIFT = 2^70), and replaces
+      the certificate matrices with an independently produced S = 10^9, 86-block
+      (total rank 1,906) exact low-rank integer Gram certificate
+      (`certificate/cert_lb8_int.bin`, raw rational bound
+      12290841790180744297 / 8064000000000000000000 = 0.0015241619283458264...)
+      to prove the strictly stronger lower bound
+      C_89b >= 15241619 / 10000000000 = 0.0015241619 (+1.19e-8 over Du's
+      152415 / 100000000).
   - title: "Flag algebras"
     authors:
       - "Alexander A. Razborov"
@@ -135,16 +131,55 @@ status:
       comparator_config: "comparator.json"
 
 review:
-  status: "unreviewed"
+  status: "agent-reviewed"
+  reviewers:
+    - "Felix Kamieth (author self-assessment)"
+    - "Google DeepMind Antigravity / Gemini (separate read-only adversarial AI pre-submission audit)"
+  notes: >-
+    No independent external human peer review was performed prior to submission.
+    Pre-submission review consisted of author self-assessment by Felix Kamieth
+    (review of theorem statement, axioms, verification logs, attribution, and
+    metadata) together with a separate read-only adversarial AI pre-submission
+    audit conducted via Google DeepMind Antigravity (Gemini). The audit covered:
+    exact statement parity between Challenge.lean, RamseyK5/Statement.lean, and
+    Solution.lean; isolation of Solution.lean from Challenge.lean; static
+    anti-cheating checks across all 260 .lean files (zero sorry outside
+    Challenge.lean:69, zero native_decide/ofReduceBool/axiom/unsafe/admit/partial);
+    verification of AxiomAudit.lean ([propext, Classical.choice, Quot.sound] only),
+    lake --wfail build Solution (518 jobs, 0 warnings), and
+    lake env leanchecker --fresh -v Solution; independent zero-float C++17
+    (__int128 + CRT over all 6,178 canonical 8-vertex graphs) and pure-Python
+    (int/Fraction cross-check + negative controls) replay of
+    certificate/cert_lb8_int.bin; SHA256SUMS.txt checksum integrity; and
+    CC-BY-NC-SA-4.0 attribution to G. Du (PALOMAR-2026-12-19-000094 v1).
 
 automation:
   methods:
     - method: "agent"
+      framework: "Google DeepMind Antigravity"
+      models:
+        - "Gemini"
+      tool_setup: >-
+        Human-directed workflow using Google DeepMind Antigravity (Gemini) with
+        local Python/C++ optimization and verification scripts and Lean 4.36.0
+        (Init-only).
       prompting_notes: >-
-        AI assistance was used to adapt G. Du's Init-only Lean 4.36.0
-        verification harness to 72-bit raw Q packing and generate the
-        Kronecker-packed PSD and Schreier-Sims symmetrization modules from the
-        exact integer certificate `certificate/cert_lb8_int.bin`.
+        Under Felix Kamieth's direction, AI assistance (Google DeepMind Antigravity /
+        Gemini) was used for 8-vertex flag-algebra SDP certificate synthesis and
+        exact low-rank integer Gram rounding (`certificate/cert_lb8_int.bin`),
+        adapting G. Du's Init-only Lean 4.36.0 verification harness to 72-bit raw
+        Q packing, generating the Kronecker-packed PSD and Schreier-Sims
+        symmetrization modules, writing the standalone zero-float C++/Python
+        verifiers and clean-room documentation, and conducting a separate
+        read-only pre-submission red-team audit. See README.md ("AI Assistance
+        Disclosure") for the fuller disclosure.
+  notes: >-
+    Felix Kamieth directed the research, reviewed the theorem statement, axioms,
+    verification outputs, and documentation, and takes responsibility for the
+    submission. Every mathematical claim is mechanically verified by Lean 4.36.0
+    (`lake --wfail build Solution`, `AxiomAudit.lean`,
+    `lake env leanchecker --fresh -v Solution`) and exact zero-float C++/Python
+    verifiers. See README.md ("AI Assistance Disclosure") for the complete disclosure.
 
 fidelity:
   divergences: >-

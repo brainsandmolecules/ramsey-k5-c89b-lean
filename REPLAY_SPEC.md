@@ -169,7 +169,7 @@ Exact entry ranges across all 87 blocks and all Schreier–Sims intermediate ste
 | `Challenge.lean` | `2,936` | `9a07241725bd3b9749f8a59798efe7e4087a55b198f2204a19d60a9e6604d85f` |
 | `AxiomAudit.lean` | `190` | `10466c5a0b6a41130109f911ff788c390f818210feeb7f6ed343a99e69e5648b` |
 | `comparator.json` | `248` | `14cf2f432116e02717525f20a8f0c09de042dcd079814710c12f4aa30fd1ee12` |
-| `formalization.yaml` | `6,599` | `3850a20790c0c67efbdf5bd5d083cebbbc8a9381745f0d57f0f4db5c251a0ae3` |
+| `formalization.yaml` | `9,071` | `eafc14055ca777e83b67bc6c6a5579cb18abfb9bb4b9256a0225020732d53c79` |
 
 Full repository checksums for every payload file (`274` clean files, excluding `.lake/` and `.git/`) are recorded in `SHA256SUMS.txt`.
 
